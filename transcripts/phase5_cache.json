@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Tell me about story 1.",
+    "answer": "A Tokyo-based enterprise built a dog park in Hiroshima without telling local officials about the excavation [S1]. The project occurred at an archaeological site holding Japan's oldest known stone artifacts [S1]. Municipal cultural officials were only consulted about fence installations, not the parking and walking path developments [S1]. The company leader expressed regret, noting they lacked awareness of legal violations [S1].",
+    "tool_used": "get_story_details",
+    "review_approved": true,
+    "cached": false,
+    "llm_calls": 7
+  },
+  {
+    "question": "Tell me about story 1.",
+    "answer": "A Tokyo-based enterprise built a dog park in Hiroshima without telling local officials about the excavation [S1]. The project occurred at an archaeological site holding Japan's oldest known stone artifacts [S1]. Municipal cultural officials were only consulted about fence installations, not the parking and walking path developments [S1]. The company leader expressed regret, noting they lacked awareness of legal violations [S1].",
+    "tool_used": "get_story_details",
+    "review_approved": true,
+    "cached": true,
+    "llm_calls": 0
+  }
+]

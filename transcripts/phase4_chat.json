@@ -1,0 +1,196 @@
+[
+  {
+    "session": "session A",
+    "question": "What happened in the Gemini code breach?",
+    "status": 200,
+    "response": {
+      "answer": "An unauthorized party exploited a worker credential flaw to access a cloud testing environment [S1]. The attacker copied code from two versions of Gemini artificial intelligence [S1]. Alphabet disclosed that this security incident occurred on December 24 and 25 [S1].",
+      "grounded": true,
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Google says attacker stole code of Gemini AI models in cyber breach | Sell The News",
+          "url": "https://sellthenews.org/catalyx/news/cnbc-articles-google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach-f6196f33c9ff7457"
+        },
+        {
+          "id": "S1",
+          "title": "Alphabet signale une intrusion visant le code de Gemini | Brief IA",
+          "url": "https://www.briefia.fr/article/alphabet-signale-une-intrusion-visant-le-code-de-gemini"
+        },
+        {
+          "id": "S1",
+          "title": "Alphabet Stock Falls After Hacker Steals Gemini AI Model Code",
+          "url": "https://bottradeforex.com/en/news/alphabet-hacker-danh-cap-ma-gemini-29-12-2026"
+        }
+      ],
+      "tool_used": "search_saved_news",
+      "tool_calls": [
+        {
+          "tool": "search_saved_news",
+          "time": "2026-12-30T15:21:42.929103Z",
+          "results": 1
+        }
+      ],
+      "review_approved": true,
+      "cached": false,
+      "llm_calls": 8,
+      "trace_id": "2e6ec1aad34a4d6dae72492983770105"
+    }
+  },
+  {
+    "session": "session A",
+    "question": "By how much did the company's shares drop after it?",
+    "status": 200,
+    "response": {
+      "answer": "Alphabet shares dropped roughly 1.6 percent following the security disclosure [S1].",
+      "grounded": true,
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Google says attacker stole code of Gemini AI models in cyber breach | Sell The News",
+          "url": "https://sellthenews.org/catalyx/news/cnbc-articles-google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach-f6196f33c9ff7457"
+        },
+        {
+          "id": "S1",
+          "title": "Alphabet signale une intrusion visant le code de Gemini | Brief IA",
+          "url": "https://www.briefia.fr/article/alphabet-signale-une-intrusion-visant-le-code-de-gemini"
+        },
+        {
+          "id": "S1",
+          "title": "Alphabet Stock Falls After Hacker Steals Gemini AI Model Code",
+          "url": "https://bottradeforex.com/en/news/alphabet-hacker-danh-cap-ma-gemini-29-12-2026"
+        }
+      ],
+      "tool_used": "search_saved_news",
+      "tool_calls": [
+        {
+          "tool": "search_saved_news",
+          "time": "2026-12-30T15:22:24.057941Z",
+          "results": 1
+        }
+      ],
+      "review_approved": true,
+      "cached": false,
+      "llm_calls": 5,
+      "trace_id": "d69e005749104c5799e4df8a391e83dc"
+    }
+  },
+  {
+    "session": "session A",
+    "question": "Tell me about story 4",
+    "status": 200,
+    "response": {
+      "answer": "Moderna secured a legal victory when a federal appeals tribunal applied government contractor protections [S1]. This ruling saves the pharmaceutical company from paying an extra $1.3 billion from earlier litigation settlements [S1]. Following the announcement, financial reports indicated that the company's equity value recovered [S1].",
+      "grounded": true,
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Moderna Soars 7% as Appeals Court Spares It $1.3 Billion COVID Vaccine Patent Payment | TIKR.com",
+          "url": "https://www.tikr.com/blog/moderna-soars-7-as-appeals-court-spares-it-1-3-billion-covid-vaccine-patent-payment?ref=yahoofinance&tlnk=yf-261229-3q4vx72h"
+        },
+        {
+          "id": "S1",
+          "title": "Moderna wins appeal, avoids $1.3B payment in patent settlement - Maryland Daily Record",
+          "url": "https://thedailyrecord.com/2026/12/29/moderna-wins-appeal-avoiding-payment-to-arbutus-genevant"
+        },
+        {
+          "id": "S1",
+          "title": "Moderna Patent Appeal Win: $1.3B Payment at Stake | WSO",
+          "url": "https://wallstreetobserver.com/articles/moderna-patent-appeal-arbutus-ruling"
+        },
+        {
+          "id": "S1",
+          "title": "Why Is Moderna Stock Up Today? Rebound, Then a Court Win",
+          "url": "https://financefeeds.com/why-moderna-stock-rose-patent-ruling"
+        }
+      ],
+      "tool_used": "get_story_details",
+      "tool_calls": [
+        {
+          "tool": "get_story_details",
+          "time": "2026-12-30T15:22:49.413114Z",
+          "results": 1
+        }
+      ],
+      "review_approved": true,
+      "cached": false,
+      "llm_calls": 5,
+      "trace_id": "e9b416c478824c3e995ffcea689e3ba6"
+    }
+  },
+  {
+    "session": "session A",
+    "question": "What is the latest news about India's space agency ISRO?",
+    "status": 200,
+    "response": {
+      "answer": "ISRO successfully tested a new version of the PS3 solid motor stage and prepared to launch its workhorse rocket again [S2]. The agency also completed two successful GSLV missions, including placing EOS-05 and NVS-03 into orbit [S3]. Furthermore, ISRO finished the Critical Design Review for the Chandrayaan-4 lunar sample-return mission and approved two SpaDeX missions [S4, S5].",
+      "grounded": true,
+      "sources": [
+        {
+          "id": "S2",
+          "title": "Space Wrap Newsletter | India's Space News & Insights - The Hindu",
+          "url": "https://www.thehindu.com/newsletter/space-wrap"
+        },
+        {
+          "id": "S3",
+          "title": "Vikram-I Makes History As ISRO Navigates A Challenging Year",
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/vikram-i-makes-history-as-isro-navigates-a-challenging-year-2018491"
+        },
+        {
+          "id": "S4",
+          "title": "ISRO Completes Critical Design Review of Chandrayaan-4, Advancing India's Ambitious Lunar Sample-Return Mission | Indian Defence News",
+          "url": "https://www.indiandefensenews.in/2026/12/isro-completes-critical-design-review.html"
+        },
+        {
+          "id": "S5",
+          "title": "Isro approves two SpaDeX missions to test Chandrayaan-4, space station tech - India Today",
+          "url": "https://www.indiatoday.in/science/story/isro-approves-two-spadex-missions-to-test-chandrayaan-4-space-station-tech-3070609-2026-12-29"
+        }
+      ],
+      "tool_used": "search_saved_news, search_web",
+      "tool_calls": [
+        {
+          "tool": "search_saved_news",
+          "time": "2026-12-30T15:23:54.493328Z",
+          "results": 1
+        },
+        {
+          "tool": "search_web",
+          "time": "2026-12-30T15:23:56.296268Z",
+          "results": 4
+        }
+      ],
+      "review_approved": true,
+      "cached": false,
+      "llm_calls": 6,
+      "trace_id": "d1226b9f8a234ac898c3be6bd0d6a2e8"
+    }
+  },
+  {
+    "session": "session B (new)",
+    "question": "What did I just ask you about?",
+    "status": 200,
+    "response": {
+      "answer": "I could not find this in my sources.",
+      "grounded": false,
+      "sources": [],
+      "tool_used": "search_saved_news, search_web",
+      "tool_calls": [
+        {
+          "tool": "search_saved_news",
+          "time": "2026-12-30T15:24:21.009929Z",
+          "results": 0
+        },
+        {
+          "tool": "search_web",
+          "time": "2026-12-30T15:24:47.702341Z",
+          "results": 4
+        }
+      ],
+      "review_approved": false,
+      "cached": false,
+      "llm_calls": 4,
+      "trace_id": "17ba7fe8aaa24feda34b9d6f974a4769"
+    }
+  }
+]

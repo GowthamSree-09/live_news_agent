@@ -1,0 +1,18 @@
+# Secrets: never commit these
+.env
+
+# Virtual environment
+.venv/
+venv/
+
+# Local data and logs
+data/
+logs/
+
+# Private planning notes: keep on this computer only
+PROJECT_BRIEF.md
+PROGRESS.md
+
+# Python cache
+__pycache__/
+.pytest_cache/

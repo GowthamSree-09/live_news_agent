@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live News Research Agent</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f3f4f6; color: #1f2937; }
+    main, header, footer { max-width: 760px; margin: 0 auto; padding: 12px 16px; }
+    h1 { font-size: 1.4rem; margin: 8px 0; }
+    .badge { font-size: .75rem; padding: 2px 8px; border-radius: 10px; background: #1d4ed8; color: #fff; }
+    .meta { color: #6b7280; font-size: .85rem; margin: 4px 0; }
+    .banner { padding: 10px 12px; border-radius: 8px; margin: 8px 0; }
+    .sample { background: #fef3c7; }
+    .info { background: #dbeafe; }
+    .error { background: #fee2e2; }
+    .card { background: #fff; border-radius: 10px; padding: 14px 16px; margin: 12px 0; box-shadow: 0 1px 3px #0002; }
+    .card h2 { font-size: 1.05rem; margin: 0 0 4px; }
+    button { padding: 8px 16px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; cursor: pointer; }
+    button:disabled { background: #9ca3af; cursor: default; }
+    a { color: #1d4ed8; overflow-wrap: anywhere; }
+    [hidden] { display: none; }
+    form { display: flex; gap: 8px; flex-wrap: wrap; }
+    input { flex: 1; min-width: 180px; padding: 8px; border: 1px solid #9ca3af; border-radius: 8px; font: inherit; }
+    .question { font-weight: 600; margin: 14px 0 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Live News Research Agent <span class="badge" id="mode"></span></h1>
+    <p class="meta" id="times"></p>
+    <p class="meta" id="usage"></p>
+    <button id="refresh">Refresh now</button>
+    <div class="banner sample" id="sample" hidden>Sample data: these stories are fictional. No API calls are made.</div>
+    <div class="banner info" id="progress" role="status" hidden></div>
+    <div class="banner error" id="error" role="alert" hidden></div>
+  </header>
+  <main>
+    <div id="stories"><p class="meta">Loading...</p></div>
+    <section class="card">
+      <h2>Ask about the news</h2>
+      <div id="chat" aria-live="polite"></div>
+      <form id="ask">
+        <input id="question" placeholder="Type a question, for example: tell me about story 3" aria-label="Question" required>
+        <button id="send">Ask</button>
+        <button id="new-chat" type="button">New chat</button>
+      </form>
+    </section>
+  </main>
+  <footer class="meta">Powered by Currents News API</footer>
+
+  <script>
+    const byId = (id) => document.getElementById(id);
+    let timer = null;
+    let clickError = "";
+
+    // Text is only ever added with textContent, never innerHTML.
+    function add(parent, tag, text, className) {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      if (className) element.className = className;
+      parent.appendChild(element);
+      return element;
+    }
+
+    function addLink(parent, text, url) {
+      if (!/^https?:\/\//i.test(url)) return add(parent, "span", text);
+      const link = add(parent, "a", text);
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      return link;
+    }
+
+    const when = (value) => (value ? new Date(value).toLocaleString() : "not yet");
+
+    function show(id, message) {
+      byId(id).textContent = message || "";
+      byId(id).hidden = !message;
+    }
+
+    function showStories(stories) {
+      const box = byId("stories");
+      box.replaceChildren();
+      if (!stories.length) add(box, "p", "No digest yet. Press Refresh now.", "meta");
+      for (const story of stories) {
+        const card = add(box, "article", "", "card");
+        add(card, "h2", `${story.rank}. ${story.title}`);
+        const meta = add(card, "p", "", "meta");
+        addLink(meta, story.publisher, story.url);
+        add(meta, "span", ` · ${when(story.published_at)}`);
+        add(card, "p", story.brief);
+        add(card, "p", `Why it was picked: ${story.editor_reason}`, "meta");
+        const list = add(card, "ul", "", "meta");
+        for (const source of story.sources) {
+          const item = add(list, "li", `[${source.id}] `);
+          addLink(item, source.title || source.url, source.url);
+        }
+      }
+    }
+
+    function showData(data) {
+      const usage = data.usage;
+      byId("mode").textContent = data.mode === "live" ? "Live" : "Demo";
+      const calls = data.digest_llm_calls ? ` · this digest used ${data.digest_llm_calls} LLM calls` : "";
+      byId("times").textContent =
+        `Last updated: ${when(data.last_updated)} · Next update: ` +
+        `${data.next_update ? when(data.next_update) : "when you press Refresh"}${calls}`;
+      byId("usage").textContent =
+        `Today: LLM calls ${usage.llm_calls} / ${usage.llm_limit} · searches ${usage.searches} / ${usage.search_limit}`;
+      byId("sample").hidden = data.mode === "live";
+      byId("refresh").disabled = data.running || data.mode !== "live";
+      show("progress", data.running ? `${data.step}... this can take a few minutes.` : "");
+      show("error", data.error || clickError);
+      showStories(data.stories);
+    }
+
+    async function load() {
+      clearTimeout(timer);
+      try {
+        const response = await fetch("/api/digest");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        showData(data);
+        timer = setTimeout(load, data.running ? 3000 : 60000);
+      } catch (error) {
+        show("error", "Cannot load the digest. Is the app still running?");
+        timer = setTimeout(load, 5000);
+      }
+    }
+
+    byId("refresh").addEventListener("click", async () => {
+      byId("refresh").disabled = true;
+      clickError = "";
+      try {
+        const response = await fetch("/api/refresh", { method: "POST" });
+        if (!response.ok) clickError = (await response.json()).detail;
+      } catch (error) {
+        clickError = "Cannot reach the app.";
+      }
+      load();
+    });
+
+    // Chat. A reload or "New chat" makes a new session, which remembers nothing.
+    let sessionId = crypto.randomUUID();
+
+    function showAnswer(box, data) {
+      box.replaceChildren();
+      add(box, "p", data.answer);
+      const list = add(box, "ul", "", "meta");
+      for (const source of data.sources) {
+        const item = add(list, "li", `[${source.id}] `);
+        addLink(item, source.title || source.url, source.url);
+      }
+      const cached = data.cached ? " · from cache, no LLM calls" : "";
+      add(box, "p", `Tool used: ${data.tool_used}${cached}`, "meta");
+    }
+
+    byId("ask").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const question = byId("question").value.trim();
+      if (!question) return;
+      const asked = add(byId("chat"), "p", question, "question");
+      const box = add(byId("chat"), "div", "Thinking... this can take a minute.", "meta");
+      byId("question").value = "";
+      byId("send").disabled = byId("new-chat").disabled = true;
+      try {
+        const response = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question, session_id: sessionId }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Invalid question.");
+        box.className = "";
+        asked.textContent = data.question; // shows any masked personal data
+        showAnswer(box, data);
+      } catch (error) {
+        box.className = "banner error";
+        box.textContent = error.message;
+      }
+      byId("send").disabled = byId("new-chat").disabled = false;
+      load();
+    });
+
+    byId("new-chat").addEventListener("click", () => {
+      sessionId = crypto.randomUUID();
+      byId("chat").replaceChildren();
+    });
+
+    load();
+  </script>
+</body>
+</html>

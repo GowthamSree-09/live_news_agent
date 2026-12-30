@@ -1,0 +1,7 @@
+﻿1. PII masking: Mail me at [email] or call [phone], card [card]
+2. Prompt injection: refused -> I can't follow that: it looks like an attempt to change my instructions. Please ask a question about the news.
+3. Too long: refused -> Your question is too long (the limit is 1000 characters).
+4. Hidden instruction in an article: source removed
+5. Grounding check: kept 'It cost 5 [S1].', removed: ['number not found in its sources']
+6. Tool permission: refused -> brief_writer may not use: search_web
+7. Over quota: refused -> Not enough free LLM calls left for a question (0 left, 8 needed). The limit resets on 31 Dec at 13:30 (your time).

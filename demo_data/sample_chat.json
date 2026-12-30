@@ -1,0 +1,4 @@
+[
+  {"question": "What happened with the flood barrier?", "tool_used": "search_saved_news", "answer": "Sample answer: the fictional town of Riverdale has opened a new flood barrier [S1].", "sources": [{"id": "S1", "title": "Sample source: flood barrier", "url": "https://example.com/flood-barrier"}]},
+  {"question": "Tell me about story 3", "tool_used": "get_story_details", "answer": "Sample answer: Nimbus Motors, a made-up carmaker, is recalling one model over a battery fault [S1].", "sources": [{"id": "S1", "title": "Sample source: recall notice", "url": "https://example.com/recall"}]}
+]
